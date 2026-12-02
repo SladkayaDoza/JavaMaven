@@ -68,6 +68,54 @@ public class PhoneDriver {
         }
     }
 
+    /**
+     * Шукає телефони за брендом.
+     *
+     * @param brand бренд
+     * @return знайдені телефони
+     */
+    private static List<Phone> findByBrand(String brand) {
+        List<Phone> found = new ArrayList<>();
+        for (Phone phone : phones) {
+            if (phone.getBrand().equalsIgnoreCase(brand)) {
+                found.add(phone);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Шукає телефони за кольором.
+     *
+     * @param color колір
+     * @return знайдені телефони
+     */
+    private static List<Phone> findByColor(Color color) {
+        List<Phone> found = new ArrayList<>();
+        for (Phone phone : phones) {
+            if (phone.getColor() == color) {
+                found.add(phone);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Шукає телефони за максимальною ціною.
+     *
+     * @param maxPrice максимальна ціна
+     * @return знайдені телефони
+     */
+    private static List<Phone> findByMaxPrice(double maxPrice) {
+        List<Phone> found = new ArrayList<>();
+        for (Phone phone : phones) {
+            if (phone.getPrice() <= maxPrice) {
+                found.add(phone);
+            }
+        }
+        return found;
+    }
+
     /** Записує телефони у файл. */
     private static void savePhones() {
         try {
