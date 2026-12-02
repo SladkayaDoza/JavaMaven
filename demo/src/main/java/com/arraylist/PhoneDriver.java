@@ -18,10 +18,6 @@ public class PhoneDriver {
     public static void main(String[] args) {
         System.out.println("Мухін Владислав IH-41/2");
 
-        phones.add(new Phone("Apple", "iPhone 15", 128, 39999, Color.BLACK, 2023));
-        phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, Color.GRAY, 2024));
-        phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, Color.BLUE, 2024));
-
         while (true) {
             System.out.println("\n1. Create phone\n2. Create smartphone\n3. Create keypad phone\n4. Show all phones\n5. Exit");
             String choice = readLine("Choice: ");
