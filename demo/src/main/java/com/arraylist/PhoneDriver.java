@@ -1,5 +1,6 @@
 package com.arraylist;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.Scanner;
 public class PhoneDriver {
     private static final Scanner in = new Scanner(System.in);
     private static final List<Phone> phones = new ArrayList<>();
+    private static final PhoneFile file = new PhoneFile("input.txt");
 
     /**
      * Запускає меню.
@@ -18,12 +20,20 @@ public class PhoneDriver {
     public static void main(String[] args) {
         System.out.println("Мухін Владислав IH-41/2");
 
+        try {
+            phones.addAll(file.load());
+        } catch (IOException e) {
+            System.out.println("Cannot read file: " + e.getMessage());
+            return;
+        }
+
         while (true) {
             System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
             switch (readLine("Choice: ")) {
                 case "1" -> createPhone();
                 case "2" -> showPhones();
                 case "3" -> {
+                    savePhones();
                     return;
                 }
                 default -> System.out.println("Choose a number from 1 to 3.");
@@ -55,6 +65,15 @@ public class PhoneDriver {
             System.out.println("Phone added.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    /** Записує телефони у файл. */
+    private static void savePhones() {
+        try {
+            file.save(phones);
+        } catch (IOException e) {
+            System.out.println("Cannot write file: " + e.getMessage());
         }
     }
 
