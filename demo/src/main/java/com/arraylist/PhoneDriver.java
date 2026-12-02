@@ -22,9 +22,7 @@ public class PhoneDriver {
         phones.add(new Phone(new Manufacturer("Samsung", "South Korea"), "Galaxy S24", 256, 34999, Color.GRAY, 2024));
         phones.add(new Phone(new Manufacturer("Xiaomi", "China"), "Redmi Note 13", 128, 9999, Color.BLUE, 2024));
 
-        System.out.println("Phones created: " + Phone.getCount());
         System.out.println("Copy: " + new Phone(phones.get(0)));
-        System.out.println("Phones created: " + Phone.getCount());
 
         while (true) {
             System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
@@ -49,7 +47,7 @@ public class PhoneDriver {
                     readDouble("Price: "),
                     readColor(),
                     readInt("Year: ")));
-            System.out.println("Phone added. Phones created: " + Phone.getCount());
+            System.out.println("Phone added.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }

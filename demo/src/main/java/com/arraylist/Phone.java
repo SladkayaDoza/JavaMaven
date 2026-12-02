@@ -6,7 +6,6 @@ import java.util.Objects;
 /** Телефон із перевіркою коректності даних. */
 public class Phone {
     private static final int MIN_YEAR = 1973;
-    private static int count;
 
     private Manufacturer manufacturer;
     private String model;
@@ -33,7 +32,6 @@ public class Phone {
         setPrice(price);
         setColor(color);
         setYear(year);
-        count++;
     }
 
     /**
@@ -52,16 +50,6 @@ public class Phone {
         setPrice(other.price);
         setColor(other.color);
         setYear(other.year);
-        count++;
-    }
-
-    /**
-     * Повертає кількість створених телефонів.
-     *
-     * @return кількість створених телефонів
-     */
-    public static int getCount() {
-        return count;
     }
 
     /**
