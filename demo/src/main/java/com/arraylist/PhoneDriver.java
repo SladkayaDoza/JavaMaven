@@ -16,6 +16,8 @@ public class PhoneDriver {
      * @param args аргументи командного рядка
      */
     public static void main(String[] args) {
+        System.out.println("Мухін Владислав IH-41/2");
+
         phones.add(new Phone(new Manufacturer("Apple", "USA"), "iPhone 15", 128, 39999, Color.BLACK, 2023));
         phones.add(new Phone(new Manufacturer("Samsung", "South Korea"), "Galaxy S24", 256, 34999, Color.GRAY, 2024));
         phones.add(new Phone(new Manufacturer("Xiaomi", "China"), "Redmi Note 13", 128, 9999, Color.BLUE, 2024));
