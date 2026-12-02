@@ -8,12 +8,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Тести валідації телефону. */
 class PhoneTest {
-    private final Phone phone = new Phone("Apple", "iPhone 15", 128, 39999, Color.BLACK, 2023);
+    private final Manufacturer manufacturer = new Manufacturer("Apple", "USA");
+    private final Phone phone = new Phone(manufacturer, "iPhone 15", 128, 39999, Color.BLACK, 2023);
 
     /** Перевіряє винятки в сетерах текстових полів. */
     @Test
     void shouldThrowWhenSetterTextIsInvalid() {
-        assertThrows(IllegalArgumentException.class, () -> phone.setBrand(""));
+        assertThrows(IllegalArgumentException.class, () -> phone.setModel(""));
         assertThrows(IllegalArgumentException.class, () -> phone.setModel("   "));
         assertThrows(IllegalArgumentException.class, () -> phone.setColor(null));
     }
@@ -32,10 +33,10 @@ class PhoneTest {
     @Test
     void shouldThrowWhenConstructorDataIsInvalid() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("", "iPhone 15", 128, 39999, Color.BLACK, 2023));
+                () -> new Phone(null, "iPhone 15", 128, 39999, Color.BLACK, 2023));
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("Apple", "iPhone 15", -5, 39999, Color.BLACK, 2023));
+                () -> new Phone(manufacturer, "iPhone 15", -5, 39999, Color.BLACK, 2023));
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("Apple", "iPhone 15", 128, 0, Color.BLACK, 2023));
+                () -> new Phone(manufacturer, "iPhone 15", 128, 0, Color.BLACK, 2023));
     }
 }

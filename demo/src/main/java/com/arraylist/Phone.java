@@ -8,7 +8,7 @@ public class Phone {
     private static final int MIN_YEAR = 1973;
     private static int count;
 
-    private String brand;
+    private Manufacturer manufacturer;
     private String model;
     private int memory;
     private double price;
@@ -18,7 +18,7 @@ public class Phone {
     /**
      * Створює телефон.
      *
-     * @param brand бренд
+     * @param manufacturer виробник
      * @param model модель
      * @param memory обсяг пам'яті в ГБ
      * @param price ціна
@@ -26,8 +26,8 @@ public class Phone {
      * @param year рік випуску
      * @throws IllegalArgumentException якщо дані некоректні
      */
-    public Phone(String brand, String model, int memory, double price, Color color, int year) {
-        setBrand(brand);
+    public Phone(Manufacturer manufacturer, String model, int memory, double price, Color color, int year) {
+        setManufacturer(manufacturer);
         setModel(model);
         setMemory(memory);
         setPrice(price);
@@ -46,7 +46,7 @@ public class Phone {
         if (other == null) {
             throw new IllegalArgumentException("Phone cannot be null");
         }
-        setBrand(other.brand);
+        setManufacturer(other.manufacturer);
         setModel(other.model);
         setMemory(other.memory);
         setPrice(other.price);
@@ -65,22 +65,25 @@ public class Phone {
     }
 
     /**
-     * Повертає бренд.
+     * Повертає виробника.
      *
-     * @return бренд
+     * @return виробник
      */
-    public String getBrand() {
-        return brand;
+    public Manufacturer getManufacturer() {
+        return manufacturer;
     }
 
     /**
-     * Встановлює бренд.
+     * Встановлює виробника.
      *
-     * @param brand бренд
-     * @throws IllegalArgumentException якщо значення порожнє
+     * @param manufacturer виробник
+     * @throws IllegalArgumentException якщо виробник дорівнює null
      */
-    public void setBrand(String brand) {
-        this.brand = requireText(brand, "Brand");
+    public void setManufacturer(Manufacturer manufacturer) {
+        if (manufacturer == null) {
+            throw new IllegalArgumentException("Manufacturer cannot be null");
+        }
+        this.manufacturer = manufacturer;
     }
 
     /**
@@ -198,7 +201,7 @@ public class Phone {
      * @return текст без пробілів по краях
      * @throws IllegalArgumentException якщо текст порожній
      */
-    private static String requireText(String value, String name) {
+    static String requireText(String value, String name) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(name + " cannot be empty");
         }
@@ -212,7 +215,7 @@ public class Phone {
      */
     @Override
     public String toString() {
-        return "Phone{brand='" + brand + "', model='" + model
+        return "Phone{manufacturer=" + manufacturer + ", model='" + model
                 + "', memory=" + memory + "GB, price=" + price
                 + ", color=" + color + ", year=" + year + "}";
     }
@@ -231,7 +234,7 @@ public class Phone {
         return memory == phone.memory
                 && year == phone.year
                 && Double.compare(price, phone.price) == 0
-                && Objects.equals(brand, phone.brand)
+                && Objects.equals(manufacturer, phone.manufacturer)
                 && Objects.equals(model, phone.model)
                 && color == phone.color;
     }
@@ -243,6 +246,6 @@ public class Phone {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(brand, model, memory, price, color, year);
+        return Objects.hash(manufacturer, model, memory, price, color, year);
     }
 }
