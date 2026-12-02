@@ -5,35 +5,43 @@ import java.util.List;
 import java.util.Scanner;
 
 public class PhoneDriver {
-    private static final int SIZE = 5;
+    private static final Scanner in = new Scanner(System.in);
+    private static final List<Phone> phones = new ArrayList<>();
 
     public static void main(String[] args) {
-        List<Phone> phones = new ArrayList<>();
         phones.add(new Phone("Apple", "iPhone 15", 128, 39999, "Black", 2023));
         phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, "Gray", 2024));
         phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, "Blue", 2024));
 
-        Scanner in = new Scanner(System.in);
-        while (phones.size() < SIZE) {
-            System.out.println("Phone #" + (phones.size() + 1));
-            String brand = readLine(in, "Brand: ");
-            String model = readLine(in, "Model: ");
-            int memory = readInt(in, "Memory (GB): ");
-            double price = readDouble(in, "Price: ");
-            String color = readLine(in, "Color: ");
-            int year = readInt(in, "Year: ");
-            phones.add(new Phone(brand, model, memory, price, color, year));
+        while (true) {
+            System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
+            switch (readLine("Choice: ")) {
+                case "1" -> createPhone();
+                case "2" -> phones.forEach(System.out::println);
+                case "3" -> {
+                    return;
+                }
+                default -> System.out.println("Choose 1, 2 or 3.");
+            }
         }
-
-        System.out.println("\nAll phones:");
-        for (Phone phone : phones) {
-            System.out.println(phone);
-        }
-
-        System.out.println("\nphones[0] equals phones[1]: " + phones.get(0).equals(phones.get(1)));
     }
 
-    private static String readLine(Scanner in, String prompt) {
+    private static void createPhone() {
+        try {
+            phones.add(new Phone(
+                    readLine("Brand: "),
+                    readLine("Model: "),
+                    readInt("Memory (GB): "),
+                    readDouble("Price: "),
+                    readLine("Color: "),
+                    readInt("Year: ")));
+            System.out.println("Phone added.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    private static String readLine(String prompt) {
         while (true) {
             System.out.print(prompt);
             String line = in.nextLine().trim();
@@ -42,25 +50,23 @@ public class PhoneDriver {
         }
     }
 
-    private static int readInt(Scanner in, String prompt) {
+    private static int readInt(String prompt) {
         while (true) {
             try {
-                int value = Integer.parseInt(readLine(in, prompt));
-                if (value > 0) return value;
-            } catch (NumberFormatException ignored) {
+                return Integer.parseInt(readLine(prompt));
+            } catch (NumberFormatException e) {
+                System.out.println("Enter an integer.");
             }
-            System.out.println("Enter a positive integer.");
         }
     }
 
-    private static double readDouble(Scanner in, String prompt) {
+    private static double readDouble(String prompt) {
         while (true) {
             try {
-                double value = Double.parseDouble(readLine(in, prompt).replace(',', '.'));
-                if (value > 0) return value;
-            } catch (NumberFormatException ignored) {
+                return Double.parseDouble(readLine(prompt).replace(',', '.'));
+            } catch (NumberFormatException e) {
+                System.out.println("Enter a number.");
             }
-            System.out.println("Enter a positive number.");
         }
     }
 }
