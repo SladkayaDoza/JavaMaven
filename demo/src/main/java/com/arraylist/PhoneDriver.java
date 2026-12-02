@@ -28,15 +28,16 @@ public class PhoneDriver {
         }
 
         while (true) {
-            System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
+            System.out.println("\n1. Search phone\n2. Create phone\n3. Show all phones\n4. Exit");
             switch (readLine("Choice: ")) {
-                case "1" -> createPhone();
-                case "2" -> showPhones();
-                case "3" -> {
+                case "1" -> searchPhones();
+                case "2" -> createPhone();
+                case "3" -> showPhones(phones, "No phones.");
+                case "4" -> {
                     savePhones();
                     return;
                 }
-                default -> System.out.println("Choose a number from 1 to 3.");
+                default -> System.out.println("Choose a number from 1 to 4.");
             }
         }
     }
@@ -66,6 +67,31 @@ public class PhoneDriver {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    /** Виконує пошук за вибраним критерієм або повертає до головного меню. */
+    private static void searchPhones() {
+        while (true) {
+            System.out.println("\n1. By brand\n2. By color\n3. By max price\n0. Back");
+            switch (readLine("Criterion: ")) {
+                case "1" -> showFound(findByBrand(readLine("Brand: ")));
+                case "2" -> showFound(findByColor(readColor()));
+                case "3" -> showFound(findByMaxPrice(readDouble("Max price: ")));
+                case "0" -> {
+                    return;
+                }
+                default -> System.out.println("Choose a number from 0 to 3.");
+            }
+        }
+    }
+
+    /**
+     * Виводить результат пошуку.
+     *
+     * @param found знайдені телефони
+     */
+    private static void showFound(List<Phone> found) {
+        showPhones(found, "Nothing found.");
     }
 
     /**
@@ -139,12 +165,17 @@ public class PhoneDriver {
         }
     }
 
-    /** Виводить усі телефони. */
-    private static void showPhones() {
-        if (phones.isEmpty()) {
-            System.out.println("No phones.");
+    /**
+     * Виводить телефони зі списку.
+     *
+     * @param list список телефонів
+     * @param emptyMessage повідомлення для порожнього списку
+     */
+    private static void showPhones(List<Phone> list, String emptyMessage) {
+        if (list.isEmpty()) {
+            System.out.println(emptyMessage);
         }
-        for (Phone phone : phones) {
+        for (Phone phone : list) {
             System.out.println(phone);
         }
     }
