@@ -1,6 +1,7 @@
 package com.arraylist;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -15,9 +16,9 @@ public class PhoneDriver {
      * @param args аргументи командного рядка
      */
     public static void main(String[] args) {
-        phones.add(new Phone("Apple", "iPhone 15", 128, 39999, "Black", 2023));
-        phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, "Gray", 2024));
-        phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, "Blue", 2024));
+        phones.add(new Phone("Apple", "iPhone 15", 128, 39999, Color.BLACK, 2023));
+        phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, Color.GRAY, 2024));
+        phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, Color.BLUE, 2024));
 
         System.out.println("Phones created: " + Phone.getCount());
         System.out.println("Copy: " + new Phone(phones.get(0)));
@@ -44,7 +45,7 @@ public class PhoneDriver {
                     readLine("Model: "),
                     readInt("Memory (GB): "),
                     readDouble("Price: "),
-                    readLine("Color: "),
+                    readColor(),
                     readInt("Year: ")));
             System.out.println("Phone added. Phones created: " + Phone.getCount());
         } catch (IllegalArgumentException e) {
@@ -95,6 +96,21 @@ public class PhoneDriver {
                 return Double.parseDouble(readLine(prompt).replace(',', '.'));
             } catch (NumberFormatException e) {
                 System.out.println("Enter a number.");
+            }
+        }
+    }
+
+    /**
+     * Зчитує колір.
+     *
+     * @return введений колір
+     */
+    private static Color readColor() {
+        while (true) {
+            try {
+                return Color.valueOf(readLine("Color " + Arrays.toString(Color.values()) + ": ").toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Choose a color from the list.");
             }
         }
     }

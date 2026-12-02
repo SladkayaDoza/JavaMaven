@@ -12,7 +12,7 @@ public class Phone {
     private String model;
     private int memory;
     private double price;
-    private String color;
+    private Color color;
     private int year;
 
     /**
@@ -26,7 +26,7 @@ public class Phone {
      * @param year рік випуску
      * @throws IllegalArgumentException якщо дані некоректні
      */
-    public Phone(String brand, String model, int memory, double price, String color, int year) {
+    public Phone(String brand, String model, int memory, double price, Color color, int year) {
         setBrand(brand);
         setModel(model);
         setMemory(memory);
@@ -151,7 +151,7 @@ public class Phone {
      *
      * @return колір
      */
-    public String getColor() {
+    public Color getColor() {
         return color;
     }
 
@@ -159,10 +159,13 @@ public class Phone {
      * Встановлює колір.
      *
      * @param color колір
-     * @throws IllegalArgumentException якщо значення порожнє
+     * @throws IllegalArgumentException якщо колір дорівнює null
      */
-    public void setColor(String color) {
-        this.color = requireText(color, "Color");
+    public void setColor(Color color) {
+        if (color == null) {
+            throw new IllegalArgumentException("Color cannot be null");
+        }
+        this.color = color;
     }
 
     /**
@@ -211,7 +214,7 @@ public class Phone {
     public String toString() {
         return "Phone{brand='" + brand + "', model='" + model
                 + "', memory=" + memory + "GB, price=" + price
-                + ", color='" + color + "', year=" + year + "}";
+                + ", color=" + color + ", year=" + year + "}";
     }
 
     /**
@@ -230,7 +233,7 @@ public class Phone {
                 && Double.compare(price, phone.price) == 0
                 && Objects.equals(brand, phone.brand)
                 && Objects.equals(model, phone.model)
-                && Objects.equals(color, phone.color);
+                && color == phone.color;
     }
 
     /**
