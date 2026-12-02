@@ -35,6 +35,24 @@ public class Phone {
     }
 
     /**
+     * Створює копію телефону.
+     *
+     * @param other телефон для копіювання
+     * @throws IllegalArgumentException якщо телефон дорівнює null
+     */
+    public Phone(Phone other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Phone cannot be null");
+        }
+        setBrand(other.brand);
+        setModel(other.model);
+        setMemory(other.memory);
+        setPrice(other.price);
+        setColor(other.color);
+        setYear(other.year);
+    }
+
+    /**
      * Повертає бренд.
      *
      * @return бренд
