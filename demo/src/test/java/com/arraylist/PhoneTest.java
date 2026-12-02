@@ -6,9 +6,11 @@ import java.time.Year;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/** Тести валідації телефону. */
 class PhoneTest {
     private final Phone phone = new Phone("Apple", "iPhone 15", 128, 39999, "Black", 2023);
 
+    /** Перевіряє винятки в сетерах текстових полів. */
     @Test
     void shouldThrowWhenSetterTextIsInvalid() {
         assertThrows(IllegalArgumentException.class, () -> phone.setBrand(""));
@@ -16,6 +18,7 @@ class PhoneTest {
         assertThrows(IllegalArgumentException.class, () -> phone.setColor(null));
     }
 
+    /** Перевіряє винятки в сетерах числових полів. */
     @Test
     void shouldThrowWhenSetterNumberIsInvalid() {
         assertThrows(IllegalArgumentException.class, () -> phone.setMemory(0));
@@ -25,6 +28,7 @@ class PhoneTest {
         assertThrows(IllegalArgumentException.class, () -> phone.setYear(Year.now().getValue() + 1));
     }
 
+    /** Перевіряє винятки в конструкторі. */
     @Test
     void shouldThrowWhenConstructorDataIsInvalid() {
         assertThrows(IllegalArgumentException.class,

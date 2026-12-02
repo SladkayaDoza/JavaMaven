@@ -4,10 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+/** Консольна програма для роботи з телефонами. */
 public class PhoneDriver {
     private static final Scanner in = new Scanner(System.in);
     private static final List<Phone> phones = new ArrayList<>();
 
+    /**
+     * Запускає меню.
+     *
+     * @param args аргументи командного рядка
+     */
     public static void main(String[] args) {
         phones.add(new Phone("Apple", "iPhone 15", 128, 39999, "Black", 2023));
         phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, "Gray", 2024));
@@ -26,6 +32,7 @@ public class PhoneDriver {
         }
     }
 
+    /** Створює телефон із введених даних. */
     private static void createPhone() {
         try {
             phones.add(new Phone(
@@ -41,6 +48,12 @@ public class PhoneDriver {
         }
     }
 
+    /**
+     * Зчитує непорожній рядок.
+     *
+     * @param prompt підказка
+     * @return введений рядок
+     */
     private static String readLine(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -50,6 +63,12 @@ public class PhoneDriver {
         }
     }
 
+    /**
+     * Зчитує ціле число.
+     *
+     * @param prompt підказка
+     * @return введене число
+     */
     private static int readInt(String prompt) {
         while (true) {
             try {
@@ -60,6 +79,12 @@ public class PhoneDriver {
         }
     }
 
+    /**
+     * Зчитує дробове число.
+     *
+     * @param prompt підказка
+     * @return введене число
+     */
     private static double readDouble(String prompt) {
         while (true) {
             try {

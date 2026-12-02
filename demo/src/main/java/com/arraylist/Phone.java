@@ -3,6 +3,7 @@ package com.arraylist;
 import java.time.Year;
 import java.util.Objects;
 
+/** Телефон із перевіркою коректності даних. */
 public class Phone {
     private static final int MIN_YEAR = 1973;
 
@@ -13,6 +14,17 @@ public class Phone {
     private String color;
     private int year;
 
+    /**
+     * Створює телефон.
+     *
+     * @param brand бренд
+     * @param model модель
+     * @param memory обсяг пам'яті в ГБ
+     * @param price ціна
+     * @param color колір
+     * @param year рік випуску
+     * @throws IllegalArgumentException якщо дані некоректні
+     */
     public Phone(String brand, String model, int memory, double price, String color, int year) {
         setBrand(brand);
         setModel(model);
@@ -22,26 +34,59 @@ public class Phone {
         setYear(year);
     }
 
+    /**
+     * Повертає бренд.
+     *
+     * @return бренд
+     */
     public String getBrand() {
         return brand;
     }
 
+    /**
+     * Встановлює бренд.
+     *
+     * @param brand бренд
+     * @throws IllegalArgumentException якщо значення порожнє
+     */
     public void setBrand(String brand) {
         this.brand = requireText(brand, "Brand");
     }
 
+    /**
+     * Повертає модель.
+     *
+     * @return модель
+     */
     public String getModel() {
         return model;
     }
 
+    /**
+     * Встановлює модель.
+     *
+     * @param model модель
+     * @throws IllegalArgumentException якщо значення порожнє
+     */
     public void setModel(String model) {
         this.model = requireText(model, "Model");
     }
 
+    /**
+     * Повертає обсяг пам'яті в ГБ.
+     *
+     * @return обсяг пам'яті в ГБ
+     */
     public int getMemory() {
         return memory;
     }
 
+    /**
+     * Встановлює обсяг пам'яті в ГБ.
+     *
+     * @param memory обсяг пам'яті в ГБ
+     * @throws IllegalArgumentException якщо значення не додатне
+     */
     public void setMemory(int memory) {
         if (memory <= 0) {
             throw new IllegalArgumentException("Memory must be positive");
@@ -49,10 +94,21 @@ public class Phone {
         this.memory = memory;
     }
 
+    /**
+     * Повертає ціна.
+     *
+     * @return ціна
+     */
     public double getPrice() {
         return price;
     }
 
+    /**
+     * Встановлює ціна.
+     *
+     * @param price ціна
+     * @throws IllegalArgumentException якщо значення не є додатним числом
+     */
     public void setPrice(double price) {
         if (!Double.isFinite(price) || price <= 0) {
             throw new IllegalArgumentException("Price must be a positive number");
@@ -60,18 +116,40 @@ public class Phone {
         this.price = price;
     }
 
+    /**
+     * Повертає колір.
+     *
+     * @return колір
+     */
     public String getColor() {
         return color;
     }
 
+    /**
+     * Встановлює колір.
+     *
+     * @param color колір
+     * @throws IllegalArgumentException якщо значення порожнє
+     */
     public void setColor(String color) {
         this.color = requireText(color, "Color");
     }
 
+    /**
+     * Повертає рік випуску.
+     *
+     * @return рік випуску
+     */
     public int getYear() {
         return year;
     }
 
+    /**
+     * Встановлює рік випуску.
+     *
+     * @param year рік випуску
+     * @throws IllegalArgumentException якщо рік поза допустимими межами
+     */
     public void setYear(int year) {
         if (year < MIN_YEAR || year > Year.now().getValue()) {
             throw new IllegalArgumentException("Year must be between " + MIN_YEAR + " and the current year");
@@ -79,6 +157,14 @@ public class Phone {
         this.year = year;
     }
 
+    /**
+     * Перевіряє, що текст не порожній.
+     *
+     * @param value текст
+     * @param name назва поля
+     * @return текст без пробілів по краях
+     * @throws IllegalArgumentException якщо текст порожній
+     */
     private static String requireText(String value, String name) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(name + " cannot be empty");
@@ -86,6 +172,11 @@ public class Phone {
         return value.trim();
     }
 
+    /**
+     * Повертає рядкове подання телефону.
+     *
+     * @return опис телефону
+     */
     @Override
     public String toString() {
         return "Phone{brand='" + brand + "', model='" + model
@@ -93,6 +184,12 @@ public class Phone {
                 + ", color='" + color + "', year=" + year + "}";
     }
 
+    /**
+     * Порівнює телефони за всіма полями.
+     *
+     * @param o інший об'єкт
+     * @return true, якщо телефони однакові
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -106,6 +203,11 @@ public class Phone {
                 && Objects.equals(color, phone.color);
     }
 
+    /**
+     * Обчислює хеш за всіма полями.
+     *
+     * @return хеш-код
+     */
     @Override
     public int hashCode() {
         return Objects.hash(brand, model, memory, price, color, year);
