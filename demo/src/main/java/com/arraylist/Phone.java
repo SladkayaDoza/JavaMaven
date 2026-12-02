@@ -1,8 +1,11 @@
 package com.arraylist;
 
+import java.time.Year;
 import java.util.Objects;
 
 public class Phone {
+    private static final int MIN_YEAR = 1973;
+
     private String brand;
     private String model;
     private int memory;
@@ -11,12 +14,12 @@ public class Phone {
     private int year;
 
     public Phone(String brand, String model, int memory, double price, String color, int year) {
-        this.brand = brand;
-        this.model = model;
-        this.memory = memory;
-        this.price = price;
-        this.color = color;
-        this.year = year;
+        setBrand(brand);
+        setModel(model);
+        setMemory(memory);
+        setPrice(price);
+        setColor(color);
+        setYear(year);
     }
 
     public String getBrand() {
@@ -24,7 +27,7 @@ public class Phone {
     }
 
     public void setBrand(String brand) {
-        this.brand = brand;
+        this.brand = requireText(brand, "Brand");
     }
 
     public String getModel() {
@@ -32,7 +35,7 @@ public class Phone {
     }
 
     public void setModel(String model) {
-        this.model = model;
+        this.model = requireText(model, "Model");
     }
 
     public int getMemory() {
@@ -40,6 +43,9 @@ public class Phone {
     }
 
     public void setMemory(int memory) {
+        if (memory <= 0) {
+            throw new IllegalArgumentException("Memory must be positive");
+        }
         this.memory = memory;
     }
 
@@ -48,6 +54,9 @@ public class Phone {
     }
 
     public void setPrice(double price) {
+        if (!Double.isFinite(price) || price <= 0) {
+            throw new IllegalArgumentException("Price must be a positive number");
+        }
         this.price = price;
     }
 
@@ -56,7 +65,7 @@ public class Phone {
     }
 
     public void setColor(String color) {
-        this.color = color;
+        this.color = requireText(color, "Color");
     }
 
     public int getYear() {
@@ -64,7 +73,17 @@ public class Phone {
     }
 
     public void setYear(int year) {
+        if (year < MIN_YEAR || year > Year.now().getValue()) {
+            throw new IllegalArgumentException("Year must be between " + MIN_YEAR + " and the current year");
+        }
         this.year = year;
+    }
+
+    private static String requireText(String value, String name) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(name + " cannot be empty");
+        }
+        return value.trim();
     }
 
     @Override
