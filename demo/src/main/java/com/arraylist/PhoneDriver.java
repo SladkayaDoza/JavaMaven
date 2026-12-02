@@ -19,25 +19,22 @@ public class PhoneDriver {
         System.out.println("Мухін Владислав IH-41/2");
 
         while (true) {
-            System.out.println("\n1. Create phone\n2. Create smartphone\n3. Create keypad phone\n4. Show all phones\n5. Exit");
-            String choice = readLine("Choice: ");
-            switch (choice) {
-                case "1", "2", "3" -> createPhone(choice);
-                case "4" -> showPhones();
-                case "5" -> {
+            System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
+            switch (readLine("Choice: ")) {
+                case "1" -> createPhone();
+                case "2" -> showPhones();
+                case "3" -> {
                     return;
                 }
-                default -> System.out.println("Choose a number from 1 to 5.");
+                default -> System.out.println("Choose a number from 1 to 3.");
             }
         }
     }
 
-    /**
-     * Створює телефон вибраного типу із введених даних.
-     *
-     * @param type пункт меню
-     */
-    private static void createPhone(String type) {
+    /** Створює телефон вибраного типу або повертає до головного меню. */
+    private static void createPhone() {
+        String type = readType();
+        if (type.equals("0")) return;
         try {
             String brand = readLine("Brand: ");
             String model = readLine("Model: ");
@@ -46,8 +43,12 @@ public class PhoneDriver {
             Color color = readColor();
             int year = readInt("Year: ");
             Phone phone = switch (type) {
-                case "2" -> new SmartPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "));
-                case "3" -> new KeypadPhone(brand, model, memory, price, color, year, readInt("Buttons: "));
+                case "2" -> new KeypadPhone(brand, model, memory, price, color, year, readInt("Buttons: "));
+                case "3" -> new SmartPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "));
+                case "4" -> new FoldablePhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
+                        readBoolean("Folded"));
+                case "5" -> new GamingPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
+                        readInt("Refresh rate (Hz): "), readBoolean("Game mode"));
                 default -> new Phone(brand, model, memory, price, color, year);
             };
             phones.add(phone);
@@ -57,8 +58,25 @@ public class PhoneDriver {
         }
     }
 
+    /**
+     * Зчитує тип телефону.
+     *
+     * @return номер типу або 0 для повернення
+     */
+    private static String readType() {
+        while (true) {
+            System.out.println("\n1. Phone\n2. Keypad phone\n3. Smartphone\n4. Foldable phone\n5. Gaming phone\n0. Back");
+            String type = readLine("Type: ");
+            if (type.matches("[0-5]")) return type;
+            System.out.println("Choose a number from 0 to 5.");
+        }
+    }
+
     /** Виводить усі телефони. */
     private static void showPhones() {
+        if (phones.isEmpty()) {
+            System.out.println("No phones.");
+        }
         for (Phone phone : phones) {
             System.out.println(phone);
         }
@@ -122,6 +140,26 @@ public class PhoneDriver {
                 return Color.valueOf(readLine("Color " + Arrays.toString(Color.values()) + ": ").toUpperCase());
             } catch (IllegalArgumentException e) {
                 System.out.println("Choose a color from the list.");
+            }
+        }
+    }
+
+    /**
+     * Зчитує логічне значення.
+     *
+     * @param prompt підказка
+     * @return true, якщо введено y
+     */
+    private static boolean readBoolean(String prompt) {
+        while (true) {
+            switch (readLine(prompt + " (y/n): ").toLowerCase()) {
+                case "y" -> {
+                    return true;
+                }
+                case "n" -> {
+                    return false;
+                }
+                default -> System.out.println("Enter y or n.");
             }
         }
     }
