@@ -66,6 +66,16 @@ public class SmartPhone extends Phone {
     }
 
     /**
+     * Повертає рядок для запису у файл.
+     *
+     * @return тип і значення полів через роздільник
+     */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + SEPARATOR + os + SEPARATOR + ppi;
+    }
+
+    /**
      * Повертає рядкове подання об'єкта.
      *
      * @return опис об'єкта

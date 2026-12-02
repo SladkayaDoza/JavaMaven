@@ -5,6 +5,8 @@ import java.util.Objects;
 
 /** Телефон із перевіркою коректності даних. */
 public class Phone {
+    /** Роздільник полів у файлі. */
+    public static final String SEPARATOR = ";";
     private static final int MIN_YEAR = 1973;
 
     private String brand;
@@ -179,18 +181,31 @@ public class Phone {
     }
 
     /**
-     * Перевіряє, що текст не порожній.
+     * Перевіряє, що текст не порожній і не містить роздільника.
      *
      * @param value текст
      * @param name назва поля
      * @return текст без пробілів по краях
-     * @throws IllegalArgumentException якщо текст порожній
+     * @throws IllegalArgumentException якщо текст некоректний
      */
     protected static String requireText(String value, String name) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(name + " cannot be empty");
         }
+        if (value.contains(SEPARATOR)) {
+            throw new IllegalArgumentException(name + " cannot contain " + SEPARATOR);
+        }
         return value.trim();
+    }
+
+    /**
+     * Повертає рядок для запису у файл.
+     *
+     * @return тип і значення полів через роздільник
+     */
+    public String toFileString() {
+        return getClass().getSimpleName() + SEPARATOR + brand + SEPARATOR + model + SEPARATOR + memory
+                + SEPARATOR + price + SEPARATOR + color + SEPARATOR + year;
     }
 
     /**

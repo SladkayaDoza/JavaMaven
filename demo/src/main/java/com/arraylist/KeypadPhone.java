@@ -44,6 +44,16 @@ public class KeypadPhone extends Phone {
     }
 
     /**
+     * Повертає рядок для запису у файл.
+     *
+     * @return тип і значення полів через роздільник
+     */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + SEPARATOR + buttons;
+    }
+
+    /**
      * Повертає рядкове подання об'єкта.
      *
      * @return опис об'єкта

@@ -44,6 +44,16 @@ public class FoldablePhone extends SmartPhone {
     }
 
     /**
+     * Повертає рядок для запису у файл.
+     *
+     * @return тип і значення полів через роздільник
+     */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + SEPARATOR + folded;
+    }
+
+    /**
      * Повертає рядкове подання об'єкта.
      *
      * @return опис об'єкта
