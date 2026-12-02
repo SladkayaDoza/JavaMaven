@@ -22,34 +22,49 @@ public class PhoneDriver {
         phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, Color.GRAY, 2024));
         phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, Color.BLUE, 2024));
 
-        System.out.println("Copy: " + new Phone(phones.get(0)));
-
         while (true) {
-            System.out.println("\n1. Create phone\n2. Show all phones\n3. Exit");
-            switch (readLine("Choice: ")) {
-                case "1" -> createPhone();
-                case "2" -> phones.forEach(System.out::println);
-                case "3" -> {
+            System.out.println("\n1. Create phone\n2. Create smartphone\n3. Create keypad phone\n4. Show all phones\n5. Exit");
+            String choice = readLine("Choice: ");
+            switch (choice) {
+                case "1", "2", "3" -> createPhone(choice);
+                case "4" -> showPhones();
+                case "5" -> {
                     return;
                 }
-                default -> System.out.println("Choose 1, 2 or 3.");
+                default -> System.out.println("Choose a number from 1 to 5.");
             }
         }
     }
 
-    /** Створює телефон із введених даних. */
-    private static void createPhone() {
+    /**
+     * Створює телефон вибраного типу із введених даних.
+     *
+     * @param type пункт меню
+     */
+    private static void createPhone(String type) {
         try {
-            phones.add(new Phone(
-                    readLine("Brand: "),
-                    readLine("Model: "),
-                    readInt("Memory (GB): "),
-                    readDouble("Price: "),
-                    readColor(),
-                    readInt("Year: ")));
+            String brand = readLine("Brand: ");
+            String model = readLine("Model: ");
+            int memory = readInt("Memory (GB): ");
+            double price = readDouble("Price: ");
+            Color color = readColor();
+            int year = readInt("Year: ");
+            Phone phone = switch (type) {
+                case "2" -> new SmartPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "));
+                case "3" -> new KeypadPhone(brand, model, memory, price, color, year, readInt("Buttons: "));
+                default -> new Phone(brand, model, memory, price, color, year);
+            };
+            phones.add(phone);
             System.out.println("Phone added.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    /** Виводить усі телефони. */
+    private static void showPhones() {
+        for (Phone phone : phones) {
+            System.out.println(phone);
         }
     }
 
