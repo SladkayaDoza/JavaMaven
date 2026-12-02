@@ -62,6 +62,15 @@ public class StoreItem {
     }
 
     /**
+     * Повертає рядок для запису у файл.
+     *
+     * @return кількість і дані телефону через роздільник
+     */
+    public String toFileString() {
+        return quantity + Phone.SEPARATOR + phone.toFileString();
+    }
+
+    /**
      * Повертає рядкове подання товару.
      *
      * @return опис товару

@@ -4,10 +4,8 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 
-/** Зберігання телефонів у файлі. */
+/** Зберігання товарів магазину у файлі. */
 public class PhoneFile {
     private final Path path;
 
@@ -25,50 +23,56 @@ public class PhoneFile {
     }
 
     /**
-     * Записує телефони у файл.
+     * Записує товари магазину у файл.
      *
-     * @param phones список телефонів
+     * @param store магазин
      * @throws IOException якщо не вдалося записати файл
-     * @throws IllegalArgumentException якщо список дорівнює null
+     * @throws IllegalArgumentException якщо магазин дорівнює null
      */
-    public void save(List<Phone> phones) throws IOException {
-        if (phones == null) {
-            throw new IllegalArgumentException("Phones cannot be null");
+    public void save(Store store) throws IOException {
+        if (store == null) {
+            throw new IllegalArgumentException("Store cannot be null");
         }
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
-            for (Phone phone : phones) {
-                writer.write(phone.toFileString());
+            for (StoreItem item : store.getItems()) {
+                writer.write(item.toFileString());
                 writer.newLine();
             }
         }
     }
 
     /**
-     * Зчитує телефони з файлу, пропускаючи некоректні рядки.
+     * Зчитує товари з файлу в магазин, пропускаючи некоректні рядки.
      *
-     * @return список телефонів, порожній, якщо файлу немає
+     * @param store магазин
      * @throws IOException якщо не вдалося прочитати файл
+     * @throws IllegalArgumentException якщо магазин дорівнює null
      */
-    public List<Phone> load() throws IOException {
-        List<Phone> phones = new ArrayList<>();
-        if (Files.notExists(path)) return phones;
+    public void load(Store store) throws IOException {
+        if (store == null) {
+            throw new IllegalArgumentException("Store cannot be null");
+        }
+        if (Files.notExists(path)) return;
         int number = 0;
         for (String line : Files.readAllLines(path)) {
             number++;
             if (line.isBlank()) continue;
             try {
-                phones.add(parse(line));
+                String[] parts = line.split(Phone.SEPARATOR, 2);
+                if (parts.length != 2) {
+                    throw new IllegalArgumentException("Expected quantity and phone");
+                }
+                store.addNewPhone(parse(parts[1]), Integer.parseInt(parts[0]));
             } catch (IllegalArgumentException e) {
                 System.out.println("Line " + number + " skipped: " + e.getMessage());
             }
         }
-        return phones;
     }
 
     /**
-     * Створює телефон із рядка файлу.
+     * Створює телефон із рядка файлу без кількості.
      *
-     * @param line рядок файлу
+     * @param line дані телефону
      * @return телефон відповідного типу
      * @throws IllegalArgumentException якщо рядок некоректний
      */

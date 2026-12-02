@@ -1,7 +1,6 @@
 package com.arraylist;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -9,7 +8,7 @@ import java.util.Scanner;
 /** Консольна програма для роботи з телефонами. */
 public class PhoneDriver {
     private static final Scanner in = new Scanner(System.in);
-    private static final List<Phone> phones = new ArrayList<>();
+    private static final Store store = new Store("Phone Store");
     private static final PhoneFile file = new PhoneFile("input.txt");
 
     /**
@@ -21,7 +20,7 @@ public class PhoneDriver {
         System.out.println("Мухін Владислав IH-41/2");
 
         try {
-            phones.addAll(file.load());
+            file.load(store);
         } catch (IOException e) {
             System.out.println("Cannot read file: " + e.getMessage());
             return;
@@ -32,7 +31,7 @@ public class PhoneDriver {
             switch (readLine("Choice: ")) {
                 case "1" -> searchPhones();
                 case "2" -> createPhone();
-                case "3" -> showPhones(phones, "No phones.");
+                case "3" -> showItems(store.getItems(), "No phones.");
                 case "4" -> {
                     savePhones();
                     return;
@@ -62,7 +61,7 @@ public class PhoneDriver {
                         readInt("Refresh rate (Hz): "), readBoolean("Game mode"));
                 default -> new Phone(brand, model, memory, price, color, year);
             };
-            phones.add(phone);
+            store.addNewPhone(phone, readInt("Quantity: "));
             System.out.println("Phone added.");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
@@ -73,14 +72,18 @@ public class PhoneDriver {
     private static void searchPhones() {
         while (true) {
             System.out.println("\n1. By brand\n2. By color\n3. By max price\n0. Back");
-            switch (readLine("Criterion: ")) {
-                case "1" -> showFound(findByBrand(readLine("Brand: ")));
-                case "2" -> showFound(findByColor(readColor()));
-                case "3" -> showFound(findByMaxPrice(readDouble("Max price: ")));
-                case "0" -> {
-                    return;
+            try {
+                switch (readLine("Criterion: ")) {
+                    case "1" -> showFound(store.findByBrand(readLine("Brand: ")));
+                    case "2" -> showFound(store.findByColor(readColor()));
+                    case "3" -> showFound(store.findByMaxPrice(readDouble("Max price: ")));
+                    case "0" -> {
+                        return;
+                    }
+                    default -> System.out.println("Choose a number from 0 to 3.");
                 }
-                default -> System.out.println("Choose a number from 0 to 3.");
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
             }
         }
     }
@@ -88,64 +91,16 @@ public class PhoneDriver {
     /**
      * Виводить результат пошуку.
      *
-     * @param found знайдені телефони
+     * @param found знайдені товари
      */
-    private static void showFound(List<Phone> found) {
-        showPhones(found, "Nothing found.");
+    private static void showFound(List<StoreItem> found) {
+        showItems(found, "Nothing found.");
     }
 
-    /**
-     * Шукає телефони за брендом.
-     *
-     * @param brand бренд
-     * @return знайдені телефони
-     */
-    private static List<Phone> findByBrand(String brand) {
-        List<Phone> found = new ArrayList<>();
-        for (Phone phone : phones) {
-            if (phone.getBrand().equalsIgnoreCase(brand)) {
-                found.add(phone);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Шукає телефони за кольором.
-     *
-     * @param color колір
-     * @return знайдені телефони
-     */
-    private static List<Phone> findByColor(Color color) {
-        List<Phone> found = new ArrayList<>();
-        for (Phone phone : phones) {
-            if (phone.getColor() == color) {
-                found.add(phone);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Шукає телефони за максимальною ціною.
-     *
-     * @param maxPrice максимальна ціна
-     * @return знайдені телефони
-     */
-    private static List<Phone> findByMaxPrice(double maxPrice) {
-        List<Phone> found = new ArrayList<>();
-        for (Phone phone : phones) {
-            if (phone.getPrice() <= maxPrice) {
-                found.add(phone);
-            }
-        }
-        return found;
-    }
-
-    /** Записує телефони у файл. */
+    /** Записує товари у файл. */
     private static void savePhones() {
         try {
-            file.save(phones);
+            file.save(store);
         } catch (IOException e) {
             System.out.println("Cannot write file: " + e.getMessage());
         }
@@ -166,17 +121,17 @@ public class PhoneDriver {
     }
 
     /**
-     * Виводить телефони зі списку.
+     * Виводить товари зі списку.
      *
-     * @param list список телефонів
+     * @param list список товарів
      * @param emptyMessage повідомлення для порожнього списку
      */
-    private static void showPhones(List<Phone> list, String emptyMessage) {
+    private static void showItems(List<StoreItem> list, String emptyMessage) {
         if (list.isEmpty()) {
             System.out.println(emptyMessage);
         }
-        for (Phone phone : list) {
-            System.out.println(phone);
+        for (StoreItem item : list) {
+            System.out.println(item);
         }
     }
 

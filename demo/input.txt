@@ -1,5 +1,5 @@
-Phone;Motorola;DynaTAC;1;3995.0;GRAY;1983
-KeypadPhone;Nokia;3310;1;1500.0;BLUE;2000;12
-SmartPhone;Apple;iPhone 15;128;39999.0;BLACK;2023;iOS;460
-FoldablePhone;Samsung;Galaxy Z Fold5;256;64999.0;GRAY;2023;Android;374;false
-GamingPhone;Asus;ROG Phone 8;512;49999.0;BLACK;2024;Android;388;165;true
+2;Phone;Motorola;DynaTAC;1;3995.0;GRAY;1983
+10;KeypadPhone;Nokia;3310;1;1500.0;BLUE;2000;12
+5;SmartPhone;Apple;iPhone 15;128;39999.0;BLACK;2023;iOS;460
+3;FoldablePhone;Samsung;Galaxy Z Fold5;256;64999.0;GRAY;2023;Android;374;false
+4;GamingPhone;Asus;ROG Phone 8;512;49999.0;BLACK;2024;Android;388;165;true
