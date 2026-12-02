@@ -68,6 +68,66 @@ public class Store {
     }
 
     /**
+     * Шукає товари за брендом.
+     *
+     * @param brand бренд
+     * @return знайдені товари
+     * @throws IllegalArgumentException якщо бренд порожній
+     */
+    public List<StoreItem> findByBrand(String brand) {
+        if (brand == null || brand.isBlank()) {
+            throw new IllegalArgumentException("Brand cannot be empty");
+        }
+        List<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            if (item.getPhone().getBrand().equalsIgnoreCase(brand.trim())) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Шукає товари за кольором.
+     *
+     * @param color колір
+     * @return знайдені товари
+     * @throws IllegalArgumentException якщо колір дорівнює null
+     */
+    public List<StoreItem> findByColor(Color color) {
+        if (color == null) {
+            throw new IllegalArgumentException("Color cannot be null");
+        }
+        List<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            if (item.getPhone().getColor() == color) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Шукає товари за максимальною ціною.
+     *
+     * @param maxPrice максимальна ціна
+     * @return знайдені товари
+     * @throws IllegalArgumentException якщо ціна не є додатним числом
+     */
+    public List<StoreItem> findByMaxPrice(double maxPrice) {
+        if (!Double.isFinite(maxPrice) || maxPrice <= 0) {
+            throw new IllegalArgumentException("Max price must be a positive number");
+        }
+        List<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            if (item.getPhone().getPrice() <= maxPrice) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
      * Повертає рядкове подання магазину.
      *
      * @return опис магазину
