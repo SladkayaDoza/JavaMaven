@@ -9,9 +9,9 @@ public class PhoneDriver {
 
     public static void main(String[] args) {
         List<Phone> phones = new ArrayList<>();
-        phones.add(new Phone("Apple", "iPhone 15", 128, 39999));
-        phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999));
-        phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999));
+        phones.add(new Phone("Apple", "iPhone 15", 128, 39999, "Black", 2023));
+        phones.add(new Phone("Samsung", "Galaxy S24", 256, 34999, "Gray", 2024));
+        phones.add(new Phone("Xiaomi", "Redmi Note 13", 128, 9999, "Blue", 2024));
 
         Scanner in = new Scanner(System.in);
         while (phones.size() < SIZE) {
@@ -20,7 +20,9 @@ public class PhoneDriver {
             String model = readLine(in, "Model: ");
             int memory = readInt(in, "Memory (GB): ");
             double price = readDouble(in, "Price: ");
-            phones.add(new Phone(brand, model, memory, price));
+            String color = readLine(in, "Color: ");
+            int year = readInt(in, "Year: ");
+            phones.add(new Phone(brand, model, memory, price, color, year));
         }
 
         System.out.println("\nAll phones:");
