@@ -186,7 +186,7 @@ public class Phone {
      * @return текст без пробілів по краях
      * @throws IllegalArgumentException якщо текст порожній
      */
-    private static String requireText(String value, String name) {
+    protected static String requireText(String value, String name) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(name + " cannot be empty");
         }
@@ -214,7 +214,7 @@ public class Phone {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Phone)) return false;
+        if (o == null || getClass() != o.getClass()) return false;
         Phone phone = (Phone) o;
         return memory == phone.memory
                 && year == phone.year
