@@ -25,6 +25,18 @@ public class SmartPhone extends Phone {
     }
 
     /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @param other об'єкт для копіювання
+     * @throws IllegalArgumentException якщо об'єкт дорівнює null
+     */
+    public SmartPhone(SmartPhone other) {
+        super(other);
+        setOs(other.os);
+        setPpi(other.ppi);
+    }
+
+    /**
      * Повертає операційну систему.
      *
      * @return операційна система
@@ -73,6 +85,16 @@ public class SmartPhone extends Phone {
     @Override
     public String toFileString() {
         return super.toFileString() + SEPARATOR + os + SEPARATOR + ppi;
+    }
+
+    /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @return копія
+     */
+    @Override
+    public SmartPhone copy() {
+        return new SmartPhone(this);
     }
 
     /**

@@ -25,6 +25,17 @@ public class FoldablePhone extends SmartPhone {
     }
 
     /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @param other об'єкт для копіювання
+     * @throws IllegalArgumentException якщо об'єкт дорівнює null
+     */
+    public FoldablePhone(FoldablePhone other) {
+        super(other);
+        folded = other.folded;
+    }
+
+    /**
      * Перевіряє, чи складений телефон.
      *
      * @return true, якщо телефон складений
@@ -51,6 +62,16 @@ public class FoldablePhone extends SmartPhone {
     @Override
     public String toFileString() {
         return super.toFileString() + SEPARATOR + folded;
+    }
+
+    /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @return копія
+     */
+    @Override
+    public FoldablePhone copy() {
+        return new FoldablePhone(this);
     }
 
     /**

@@ -22,6 +22,17 @@ public class KeypadPhone extends Phone {
     }
 
     /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @param other об'єкт для копіювання
+     * @throws IllegalArgumentException якщо об'єкт дорівнює null
+     */
+    public KeypadPhone(KeypadPhone other) {
+        super(other);
+        setButtons(other.buttons);
+    }
+
+    /**
      * Повертає кількість кнопок.
      *
      * @return кількість кнопок
@@ -51,6 +62,16 @@ public class KeypadPhone extends Phone {
     @Override
     public String toFileString() {
         return super.toFileString() + SEPARATOR + buttons;
+    }
+
+    /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @return копія
+     */
+    @Override
+    public KeypadPhone copy() {
+        return new KeypadPhone(this);
     }
 
     /**

@@ -28,6 +28,18 @@ public class GamingPhone extends SmartPhone {
     }
 
     /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @param other об'єкт для копіювання
+     * @throws IllegalArgumentException якщо об'єкт дорівнює null
+     */
+    public GamingPhone(GamingPhone other) {
+        super(other);
+        setRefreshRate(other.refreshRate);
+        gameMode = other.gameMode;
+    }
+
+    /**
      * Повертає частоту оновлення екрана.
      *
      * @return частота оновлення екрана в Гц
@@ -71,6 +83,16 @@ public class GamingPhone extends SmartPhone {
     @Override
     public String toFileString() {
         return super.toFileString() + SEPARATOR + refreshRate + SEPARATOR + gameMode;
+    }
+
+    /**
+     * Створює копію об'єкта з новим UUID.
+     *
+     * @return копія
+     */
+    @Override
+    public GamingPhone copy() {
+        return new GamingPhone(this);
     }
 
     /**

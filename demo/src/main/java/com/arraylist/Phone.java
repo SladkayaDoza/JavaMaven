@@ -249,6 +249,13 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     }
 
     /**
+     * Створює копію телефону того самого типу з новим UUID.
+     *
+     * @return копія телефону
+     */
+    public abstract Phone copy();
+
+    /**
      * Повертає рядкове подання телефону.
      *
      * @return опис телефону
