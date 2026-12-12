@@ -4,7 +4,7 @@ import java.time.Year;
 import java.util.Objects;
 
 /** Базовий клас телефону з перевіркою коректності даних. */
-public abstract class Phone {
+public abstract class Phone implements Comparable<Phone> {
     /** Роздільник полів у файлі. */
     public static final String SEPARATOR = ";";
     private static final int MIN_YEAR = 1973;
@@ -206,6 +206,21 @@ public abstract class Phone {
     public String toFileString() {
         return getClass().getSimpleName() + SEPARATOR + brand + SEPARATOR + model + SEPARATOR + memory
                 + SEPARATOR + price + SEPARATOR + color + SEPARATOR + year;
+    }
+
+    /**
+     * Порівнює телефони за ціною.
+     *
+     * @param other інший телефон
+     * @return від'ємне число, нуль або додатне число, якщо цей телефон дешевший, такий самий за ціною або дорожчий
+     * @throws IllegalArgumentException якщо телефон дорівнює null
+     */
+    @Override
+    public int compareTo(Phone other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Phone cannot be null");
+        }
+        return Double.compare(price, other.price);
     }
 
     /**
