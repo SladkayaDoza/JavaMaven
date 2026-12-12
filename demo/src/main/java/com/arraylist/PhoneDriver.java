@@ -122,10 +122,30 @@ public class PhoneDriver {
         showItems(found, "Nothing found.");
     }
 
-    /** Виводить товари, відсортовані за ціною телефону. */
+    /** Виводить товари, відсортовані за вибраним критерієм, або повертає до головного меню. */
     private static void showSorted() {
+        while (true) {
+            System.out.println("\n1. By price\n2. By brand\n3. By year\n0. Back");
+            switch (readLine("Sort: ")) {
+                case "1" -> showSorted(BY_PRICE);
+                case "2" -> showSorted(BY_BRAND);
+                case "3" -> showSorted(BY_YEAR);
+                case "0" -> {
+                    return;
+                }
+                default -> System.out.println("Choose a number from 0 to 3.");
+            }
+        }
+    }
+
+    /**
+     * Сортує копію списку товарів і виводить її.
+     *
+     * @param comparator критерій сортування
+     */
+    private static void showSorted(Comparator<StoreItem> comparator) {
         List<StoreItem> items = store.getItems();
-        items.sort(BY_PRICE);
+        items.sort(comparator);
         showItems(items, "No phones.");
     }
 
