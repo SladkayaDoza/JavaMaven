@@ -53,13 +53,12 @@ public class PhoneDriver {
             Color color = readColor();
             int year = readInt("Year: ");
             Phone phone = switch (type) {
-                case "2" -> new KeypadPhone(brand, model, memory, price, color, year, readInt("Buttons: "));
-                case "3" -> new SmartPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "));
-                case "4" -> new FoldablePhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
+                case "1" -> new KeypadPhone(brand, model, memory, price, color, year, readInt("Buttons: "));
+                case "2" -> new SmartPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "));
+                case "3" -> new FoldablePhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
                         readBoolean("Folded"));
-                case "5" -> new GamingPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
+                default -> new GamingPhone(brand, model, memory, price, color, year, readLine("OS: "), readInt("PPI: "),
                         readInt("Refresh rate (Hz): "), readBoolean("Game mode"));
-                default -> new Phone(brand, model, memory, price, color, year);
             };
             store.addNewPhone(phone, readInt("Quantity: "));
             System.out.println("Phone added.");
@@ -113,10 +112,10 @@ public class PhoneDriver {
      */
     private static String readType() {
         while (true) {
-            System.out.println("\n1. Phone\n2. Keypad phone\n3. Smartphone\n4. Foldable phone\n5. Gaming phone\n0. Back");
+            System.out.println("\n1. Keypad phone\n2. Smartphone\n3. Foldable phone\n4. Gaming phone\n0. Back");
             String type = readLine("Type: ");
-            if (type.matches("[0-5]")) return type;
-            System.out.println("Choose a number from 0 to 5.");
+            if (type.matches("[0-4]")) return type;
+            System.out.println("Choose a number from 0 to 4.");
         }
     }
 

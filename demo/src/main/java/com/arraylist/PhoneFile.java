@@ -79,7 +79,6 @@ public class PhoneFile {
     private static Phone parse(String line) {
         String[] p = line.split(Phone.SEPARATOR, -1);
         int size = switch (p[0]) {
-            case "Phone" -> 7;
             case "KeypadPhone" -> 8;
             case "SmartPhone" -> 9;
             case "FoldablePhone" -> 10;
@@ -100,9 +99,8 @@ public class PhoneFile {
             case "SmartPhone" -> new SmartPhone(brand, model, memory, price, color, year, p[7], Integer.parseInt(p[8]));
             case "FoldablePhone" -> new FoldablePhone(brand, model, memory, price, color, year, p[7],
                     Integer.parseInt(p[8]), parseBoolean(p[9]));
-            case "GamingPhone" -> new GamingPhone(brand, model, memory, price, color, year, p[7],
+            default -> new GamingPhone(brand, model, memory, price, color, year, p[7],
                     Integer.parseInt(p[8]), Integer.parseInt(p[9]), parseBoolean(p[10]));
-            default -> new Phone(brand, model, memory, price, color, year);
         };
     }
 

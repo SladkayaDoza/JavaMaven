@@ -3,8 +3,8 @@ package com.arraylist;
 import java.time.Year;
 import java.util.Objects;
 
-/** Телефон із перевіркою коректності даних. */
-public class Phone {
+/** Базовий клас телефону з перевіркою коректності даних. */
+public abstract class Phone {
     /** Роздільник полів у файлі. */
     public static final String SEPARATOR = ";";
     private static final int MIN_YEAR = 1973;

@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Тести валідації телефону. */
 class PhoneTest {
-    private final Phone phone = new Phone("Apple", "iPhone 15", 128, 39999, Color.BLACK, 2023);
+    private final Phone phone = new KeypadPhone("Apple", "iPhone 15", 128, 39999, Color.BLACK, 2023, 12);
 
     /** Перевіряє винятки в сетерах текстових полів. */
     @Test
@@ -32,10 +32,10 @@ class PhoneTest {
     @Test
     void shouldThrowWhenConstructorDataIsInvalid() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("", "iPhone 15", 128, 39999, Color.BLACK, 2023));
+                () -> new KeypadPhone("", "iPhone 15", 128, 39999, Color.BLACK, 2023, 12));
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("Apple", "iPhone 15", -5, 39999, Color.BLACK, 2023));
+                () -> new KeypadPhone("Apple", "iPhone 15", -5, 39999, Color.BLACK, 2023, 12));
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("Apple", "iPhone 15", 128, 0, Color.BLACK, 2023));
+                () -> new KeypadPhone("Apple", "iPhone 15", 128, 0, Color.BLACK, 2023, 12));
     }
 }
