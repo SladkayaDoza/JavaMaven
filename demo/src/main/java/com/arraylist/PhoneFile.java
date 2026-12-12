@@ -4,7 +4,6 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.UUID;
 
 /** Зберігання товарів магазину у файлі. */
 public class PhoneFile {
@@ -104,7 +103,7 @@ public class PhoneFile {
                     Integer.parseInt(p[8]), Integer.parseInt(p[9]), parseBoolean(p[10]));
         };
         if (p.length == size + 1) {
-            phone.setUuid(UUID.fromString(p[size]));
+            phone.setUuid(Identifiable.parseUuid(p[size]));
         }
         return phone;
     }

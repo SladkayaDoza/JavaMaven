@@ -94,21 +94,31 @@ public class PhoneDriver {
     /** Виконує пошук за вибраним критерієм або повертає до головного меню. */
     private static void searchPhones() {
         while (true) {
-            System.out.println("\n1. By brand\n2. By color\n3. By max price\n0. Back");
+            System.out.println("\n1. By brand\n2. By color\n3. By max price\n4. By UUID\n0. Back");
             try {
                 switch (readLine("Criterion: ")) {
                     case "1" -> showFound(store.findByBrand(readLine("Brand: ")));
                     case "2" -> showFound(store.findByColor(readColor()));
                     case "3" -> showFound(store.findByMaxPrice(readDouble("Max price: ")));
+                    case "4" -> showFound(store.findByUuid(Identifiable.parseUuid(readLine("UUID: "))));
                     case "0" -> {
                         return;
                     }
-                    default -> System.out.println("Choose a number from 0 to 3.");
+                    default -> System.out.println("Choose a number from 0 to 4.");
                 }
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
             }
         }
+    }
+
+    /**
+     * Виводить знайдений товар.
+     *
+     * @param item знайдений товар або null
+     */
+    private static void showFound(StoreItem item) {
+        System.out.println(item == null ? "Nothing found." : item);
     }
 
     /**

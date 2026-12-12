@@ -2,6 +2,7 @@ package com.arraylist;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /** Магазин телефонів. */
 public class Store {
@@ -125,6 +126,25 @@ public class Store {
             }
         }
         return found;
+    }
+
+    /**
+     * Шукає товар за UUID телефону.
+     *
+     * @param uuid UUID телефону
+     * @return знайдений товар або null, якщо його немає
+     * @throws IllegalArgumentException якщо UUID дорівнює null
+     */
+    public StoreItem findByUuid(UUID uuid) {
+        if (uuid == null) {
+            throw new IllegalArgumentException("UUID cannot be null");
+        }
+        for (StoreItem item : items) {
+            if (item.getPhone().getUuid().equals(uuid)) {
+                return item;
+            }
+        }
+        return null;
     }
 
     /**
