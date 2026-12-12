@@ -42,7 +42,7 @@ public abstract class Phone implements Comparable<Phone> {
      * @param other телефон для копіювання
      * @throws IllegalArgumentException якщо телефон дорівнює null
      */
-    public Phone(Phone other) {
+    protected Phone(Phone other) {
         if (other == null) {
             throw new IllegalArgumentException("Phone cannot be null");
         }
