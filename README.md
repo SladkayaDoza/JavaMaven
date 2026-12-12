@@ -10,7 +10,9 @@
 - `Color` — перерахування кольорів.
 - `Store`, `StoreItem` — магазин і товар (телефон з кількістю).
 - `PhoneFile` — читання та запис `input.txt`.
-- `PhoneDriver` — консольне меню: пошук, створення, виведення, сортування.
+- `Identifiable` — інтерфейс з `getUuid()`, його реалізує `Phone`.
+- `PhoneDriver` — консольне меню: пошук (зокрема за UUID), створення, виведення, сортування.
+- `MainApp` — JavaFX GUI.
 
 ## Збірка та запуск
 
@@ -19,6 +21,12 @@
 ```bash
 mvn clean compile
 java -cp target/classes com.arraylist.PhoneDriver
+```
+
+Графічний інтерфейс (JavaFX): додавання телефонів, список з UUID, пошук за UUID:
+
+```bash
+mvn javafx:run
 ```
 
 Тести:
