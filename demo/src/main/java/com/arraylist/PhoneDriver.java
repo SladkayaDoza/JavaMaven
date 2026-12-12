@@ -107,8 +107,9 @@ public class PhoneDriver {
                 System.out.println("No such attribute.");
                 return;
             }
-            System.out.println(store.update(phone, changed) ? "Phone updated." : "Phone not found.");
-        } catch (IllegalArgumentException e) {
+            store.update(phone, changed);
+            System.out.println("Phone updated.");
+        } catch (ObjectNotFoundException | IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -122,7 +123,12 @@ public class PhoneDriver {
             System.out.println("Cancelled.");
             return;
         }
-        System.out.println(store.delete(phone) ? "Phone deleted." : "Phone not found.");
+        try {
+            store.delete(phone);
+            System.out.println("Phone deleted.");
+        } catch (ObjectNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     /**

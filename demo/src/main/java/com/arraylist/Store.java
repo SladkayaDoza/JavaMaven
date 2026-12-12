@@ -74,8 +74,10 @@ public class Store {
      *
      * @param existingObject телефон, який потрібно змінити
      * @param newObject телефон з новими даними
-     * @return true, якщо телефон знайдено й оновлено, false, якщо його немає
-     * @throws IllegalArgumentException якщо телефон дорівнює null або такий самий телефон уже є в магазині
+     * @return true після оновлення
+     * @throws IllegalArgumentException якщо телефон дорівнює null
+     * @throws ObjectNotFoundException якщо телефону немає в магазині
+     * @throws DuplicateObjectException якщо такий самий телефон уже є в магазині
      */
     public boolean update(Phone existingObject, Phone newObject) {
         if (existingObject == null || newObject == null) {
@@ -88,10 +90,12 @@ public class Store {
                 break;
             }
         }
-        if (target == null) return false;
+        if (target == null) {
+            throw new ObjectNotFoundException("Phone not found");
+        }
         for (StoreItem item : items) {
             if (item != target && item.getPhone().equals(newObject)) {
-                throw new IllegalArgumentException("Such phone already exists");
+                throw new DuplicateObjectException("Such phone already exists");
             }
         }
         newObject.setUuid(target.getPhone().getUuid());
@@ -103,8 +107,9 @@ public class Store {
      * Видаляє телефон з магазину разом з його кількістю.
      *
      * @param existingObject телефон, який потрібно видалити
-     * @return true, якщо телефон знайдено й видалено, false, якщо його немає
+     * @return true після видалення
      * @throws IllegalArgumentException якщо телефон дорівнює null
+     * @throws ObjectNotFoundException якщо телефону немає в магазині
      */
     public boolean delete(Phone existingObject) {
         if (existingObject == null) {
@@ -117,7 +122,7 @@ public class Store {
                 return true;
             }
         }
-        return false;
+        throw new ObjectNotFoundException("Phone not found");
     }
 
     /**
