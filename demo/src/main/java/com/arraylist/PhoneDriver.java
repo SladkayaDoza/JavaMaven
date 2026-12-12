@@ -14,28 +14,16 @@ public class PhoneDriver {
     private static final PhoneFile file = new PhoneFile("input.txt");
 
     /** Порівнює товари за ціною телефону. */
-    private static final Comparator<StoreItem> BY_PRICE = new Comparator<StoreItem>() {
-        @Override
-        public int compare(StoreItem o1, StoreItem o2) {
-            return o1.getPhone().compareTo(o2.getPhone());
-        }
-    };
+    private static final Comparator<StoreItem> BY_PRICE =
+            (o1, o2) -> o1.getPhone().compareTo(o2.getPhone());
 
     /** Порівнює товари за брендом без урахування регістру. */
-    private static final Comparator<StoreItem> BY_BRAND = new Comparator<StoreItem>() {
-        @Override
-        public int compare(StoreItem o1, StoreItem o2) {
-            return o1.getPhone().getBrand().compareToIgnoreCase(o2.getPhone().getBrand());
-        }
-    };
+    private static final Comparator<StoreItem> BY_BRAND =
+            (o1, o2) -> o1.getPhone().getBrand().compareToIgnoreCase(o2.getPhone().getBrand());
 
     /** Порівнює товари за роком випуску. */
-    private static final Comparator<StoreItem> BY_YEAR = new Comparator<StoreItem>() {
-        @Override
-        public int compare(StoreItem o1, StoreItem o2) {
-            return Integer.compare(o1.getPhone().getYear(), o2.getPhone().getYear());
-        }
-    };
+    private static final Comparator<StoreItem> BY_YEAR =
+            (o1, o2) -> Integer.compare(o1.getPhone().getYear(), o2.getPhone().getYear());
 
     /**
      * Запускає меню.
