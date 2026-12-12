@@ -49,7 +49,7 @@ public class SmartPhone extends Phone {
      * Встановлює операційну систему.
      *
      * @param os операційна система
-     * @throws IllegalArgumentException якщо значення порожнє
+     * @throws InvalidFieldValueException якщо значення порожнє
      */
     public void setOs(String os) {
         this.os = requireText(os, "OS");
@@ -68,11 +68,11 @@ public class SmartPhone extends Phone {
      * Встановлює щільність пікселів.
      *
      * @param ppi щільність пікселів
-     * @throws IllegalArgumentException якщо значення не додатне
+     * @throws InvalidFieldValueException якщо значення не додатне
      */
     public void setPpi(int ppi) {
         if (ppi <= 0) {
-            throw new IllegalArgumentException("PPI must be positive");
+            throw new InvalidFieldValueException("PPI must be positive");
         }
         this.ppi = ppi;
     }

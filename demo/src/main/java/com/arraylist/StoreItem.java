@@ -30,11 +30,11 @@ public class StoreItem {
      * Встановлює телефон.
      *
      * @param phone телефон
-     * @throws IllegalArgumentException якщо телефон дорівнює null
+     * @throws InvalidFieldValueException якщо телефон дорівнює null
      */
     public void setPhone(Phone phone) {
         if (phone == null) {
-            throw new IllegalArgumentException("Phone cannot be null");
+            throw new InvalidFieldValueException("Phone cannot be null");
         }
         this.phone = phone;
     }
@@ -52,11 +52,11 @@ public class StoreItem {
      * Встановлює кількість.
      *
      * @param quantity кількість
-     * @throws IllegalArgumentException якщо значення не додатне
+     * @throws InvalidFieldValueException якщо значення не додатне
      */
     public void setQuantity(int quantity) {
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be positive");
+            throw new InvalidFieldValueException("Quantity must be positive");
         }
         this.quantity = quantity;
     }

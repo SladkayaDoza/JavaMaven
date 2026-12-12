@@ -52,11 +52,11 @@ public class GamingPhone extends SmartPhone {
      * Встановлює частоту оновлення екрана.
      *
      * @param refreshRate частота оновлення екрана в Гц
-     * @throws IllegalArgumentException якщо значення не додатне
+     * @throws InvalidFieldValueException якщо значення не додатне
      */
     public void setRefreshRate(int refreshRate) {
         if (refreshRate <= 0) {
-            throw new IllegalArgumentException("Refresh rate must be positive");
+            throw new InvalidFieldValueException("Refresh rate must be positive");
         }
         this.refreshRate = refreshRate;
     }

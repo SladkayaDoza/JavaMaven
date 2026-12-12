@@ -33,11 +33,11 @@ public class Store {
      * Встановлює назву.
      *
      * @param name назва
-     * @throws IllegalArgumentException якщо назва порожня
+     * @throws InvalidFieldValueException якщо назва порожня
      */
     public void setName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name cannot be empty");
+            throw new InvalidFieldValueException("Name cannot be empty");
         }
         this.name = name.trim();
     }

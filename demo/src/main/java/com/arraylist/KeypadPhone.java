@@ -45,11 +45,11 @@ public class KeypadPhone extends Phone {
      * Встановлює кількість кнопок.
      *
      * @param buttons кількість кнопок
-     * @throws IllegalArgumentException якщо значення не додатне
+     * @throws InvalidFieldValueException якщо значення не додатне
      */
     public void setButtons(int buttons) {
         if (buttons <= 0) {
-            throw new IllegalArgumentException("Buttons must be positive");
+            throw new InvalidFieldValueException("Buttons must be positive");
         }
         this.buttons = buttons;
     }

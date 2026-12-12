@@ -70,11 +70,11 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює ідентифікатор, прочитаний з файлу.
      *
      * @param uuid UUID телефону
-     * @throws IllegalArgumentException якщо UUID дорівнює null
+     * @throws InvalidFieldValueException якщо UUID дорівнює null
      */
     void setUuid(UUID uuid) {
         if (uuid == null) {
-            throw new IllegalArgumentException("UUID cannot be null");
+            throw new InvalidFieldValueException("UUID cannot be null");
         }
         this.uuid = uuid;
     }
@@ -92,7 +92,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює бренд.
      *
      * @param brand бренд
-     * @throws IllegalArgumentException якщо значення порожнє
+     * @throws InvalidFieldValueException якщо значення порожнє
      */
     public void setBrand(String brand) {
         this.brand = requireText(brand, "Brand");
@@ -111,7 +111,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює модель.
      *
      * @param model модель
-     * @throws IllegalArgumentException якщо значення порожнє
+     * @throws InvalidFieldValueException якщо значення порожнє
      */
     public void setModel(String model) {
         this.model = requireText(model, "Model");
@@ -130,11 +130,11 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює обсяг пам'яті в ГБ.
      *
      * @param memory обсяг пам'яті в ГБ
-     * @throws IllegalArgumentException якщо значення не додатне
+     * @throws InvalidFieldValueException якщо значення не додатне
      */
     public void setMemory(int memory) {
         if (memory <= 0) {
-            throw new IllegalArgumentException("Memory must be positive");
+            throw new InvalidFieldValueException("Memory must be positive");
         }
         this.memory = memory;
     }
@@ -152,11 +152,11 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює ціна.
      *
      * @param price ціна
-     * @throws IllegalArgumentException якщо значення не є додатним числом
+     * @throws InvalidFieldValueException якщо значення не є додатним числом
      */
     public void setPrice(double price) {
         if (!Double.isFinite(price) || price <= 0) {
-            throw new IllegalArgumentException("Price must be a positive number");
+            throw new InvalidFieldValueException("Price must be a positive number");
         }
         this.price = price;
     }
@@ -174,11 +174,11 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює колір.
      *
      * @param color колір
-     * @throws IllegalArgumentException якщо колір дорівнює null
+     * @throws InvalidFieldValueException якщо колір дорівнює null
      */
     public void setColor(Color color) {
         if (color == null) {
-            throw new IllegalArgumentException("Color cannot be null");
+            throw new InvalidFieldValueException("Color cannot be null");
         }
         this.color = color;
     }
@@ -196,11 +196,11 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * Встановлює рік випуску.
      *
      * @param year рік випуску
-     * @throws IllegalArgumentException якщо рік поза допустимими межами
+     * @throws InvalidFieldValueException якщо рік поза допустимими межами
      */
     public void setYear(int year) {
         if (year < MIN_YEAR || year > Year.now().getValue()) {
-            throw new IllegalArgumentException("Year must be between " + MIN_YEAR + " and the current year");
+            throw new InvalidFieldValueException("Year must be between " + MIN_YEAR + " and the current year");
         }
         this.year = year;
     }
@@ -211,14 +211,14 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
      * @param value текст
      * @param name назва поля
      * @return текст без пробілів по краях
-     * @throws IllegalArgumentException якщо текст некоректний
+     * @throws InvalidFieldValueException якщо текст некоректний
      */
     protected static String requireText(String value, String name) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(name + " cannot be empty");
+            throw new InvalidFieldValueException(name + " cannot be empty");
         }
         if (value.contains(SEPARATOR)) {
-            throw new IllegalArgumentException(name + " cannot contain " + SEPARATOR);
+            throw new InvalidFieldValueException(name + " cannot contain " + SEPARATOR);
         }
         return value.trim();
     }
