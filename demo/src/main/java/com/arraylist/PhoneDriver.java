@@ -27,16 +27,17 @@ public class PhoneDriver {
         }
 
         while (true) {
-            System.out.println("\n1. Search phone\n2. Create phone\n3. Show all phones\n4. Exit");
+            System.out.println("\n1. Search phone\n2. Create phone\n3. Show all phones\n4. Show sorted phones\n5. Exit");
             switch (readLine("Choice: ")) {
                 case "1" -> searchPhones();
                 case "2" -> createPhone();
                 case "3" -> showItems(store.getItems(), "No phones.");
-                case "4" -> {
+                case "4" -> showSorted();
+                case "5" -> {
                     savePhones();
                     return;
                 }
-                default -> System.out.println("Choose a number from 1 to 4.");
+                default -> System.out.println("Choose a number from 1 to 5.");
             }
         }
     }
@@ -94,6 +95,13 @@ public class PhoneDriver {
      */
     private static void showFound(List<StoreItem> found) {
         showItems(found, "Nothing found.");
+    }
+
+    /** Виводить товари, відсортовані за ціною телефону. */
+    private static void showSorted() {
+        List<StoreItem> items = store.getItems();
+        items.sort((a, b) -> a.getPhone().compareTo(b.getPhone()));
+        showItems(items, "No phones.");
     }
 
     /** Записує товари у файл. */
