@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /** Консольна програма для роботи з телефонами. */
@@ -51,6 +52,16 @@ public class PhoneDriver {
             return;
         }
 
+        try {
+            runMenu();
+        } catch (NoSuchElementException e) {
+            System.out.println("\nInput ended.");
+        }
+        savePhones();
+    }
+
+    /** Показує головне меню до вибору виходу. */
+    private static void runMenu() {
         while (true) {
             System.out.println("\n1. Search phone\n2. Create phone\n3. Show all phones\n4. Show sorted phones\n5. Exit");
             switch (readLine("Choice: ")) {
@@ -59,7 +70,6 @@ public class PhoneDriver {
                 case "3" -> showItems(store.getItems(), "No phones.");
                 case "4" -> showSorted();
                 case "5" -> {
-                    savePhones();
                     return;
                 }
                 default -> System.out.println("Choose a number from 1 to 5.");
