@@ -1,6 +1,7 @@
 package com.arraylist;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -10,14 +11,26 @@ public class PhoneDriver {
     private static final Scanner in = new Scanner(System.in);
     private static final Store store = new Store("Phone Store");
     private static final PhoneFile file = new PhoneFile("input.txt");
+    private static DatabaseManager database;
 
     /**
      * Запускає меню.
      *
-     * @param args аргументи командного рядка
+     * @param args шлях до конфігураційного файлу бази даних
      */
     public static void main(String[] args) {
         System.out.println("Мухін Владислав IH-41/2");
+
+        if (args.length != 1) {
+            System.out.println("Usage: java com.arraylist.PhoneDriver <config file>");
+            return;
+        }
+        try {
+            database = new DatabaseManager(args[0]);
+        } catch (IOException | IllegalArgumentException e) {
+            System.out.println("Cannot read config: " + e.getMessage());
+            return;
+        }
 
         try {
             file.load(store);
@@ -63,6 +76,7 @@ public class PhoneDriver {
             };
             store.addNewPhone(phone, readInt("Quantity: "));
             System.out.println("Phone added.");
+            saveToDatabase(phone);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -95,6 +109,20 @@ public class PhoneDriver {
      */
     private static void showFound(List<StoreItem> found) {
         showItems(found, "Nothing found.");
+    }
+
+    /**
+     * Записує телефон у базу даних.
+     *
+     * @param phone телефон
+     */
+    private static void saveToDatabase(Phone phone) {
+        try {
+            database.insert(phone);
+            System.out.println("Saved to database.");
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
     }
 
     /** Записує товари у файл. */
