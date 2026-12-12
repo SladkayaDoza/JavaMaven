@@ -51,16 +51,18 @@ public class PhoneDriver {
     /** Показує головне меню до вибору виходу. */
     private static void runMenu() {
         while (true) {
-            System.out.println("\n1. Search phone\n2. Create phone\n3. Show all phones\n4. Show sorted phones\n5. Exit");
+            System.out.println("\n1. Search phone\n2. Create phone\n3. Modify phone\n4. Delete phone\n5. Show all phones\n6. Show sorted phones\n7. Exit");
             switch (readLine("Choice: ")) {
                 case "1" -> searchPhones();
                 case "2" -> createPhone();
-                case "3" -> showItems(store.getItems(), "No phones.");
-                case "4" -> showSorted();
-                case "5" -> {
+                case "3" -> modifyPhone();
+                case "4" -> deletePhone();
+                case "5" -> showItems(store.getItems(), "No phones.");
+                case "6" -> showSorted();
+                case "7" -> {
                     return;
                 }
-                default -> System.out.println("Choose a number from 1 to 5.");
+                default -> System.out.println("Choose a number from 1 to 7.");
             }
         }
     }
@@ -89,6 +91,149 @@ public class PhoneDriver {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    /** Змінює вибраний атрибут телефону через магазин. */
+    private static void modifyPhone() {
+        StoreItem item = chooseItem();
+        if (item == null) return;
+        Phone phone = item.getPhone();
+        printAttributes(phone);
+        String choice = readLine("Attribute: ");
+        if (choice.equals("0")) return;
+        Phone changed = phone.copy();
+        try {
+            if (!setAttribute(changed, choice)) {
+                System.out.println("No such attribute.");
+                return;
+            }
+            System.out.println(store.update(phone, changed) ? "Phone updated." : "Phone not found.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    /** Видаляє вибраний телефон з магазину після підтвердження. */
+    private static void deletePhone() {
+        StoreItem item = chooseItem();
+        if (item == null) return;
+        Phone phone = item.getPhone();
+        if (!readBoolean("Delete " + phone.getBrand() + " " + phone.getModel() + "?")) {
+            System.out.println("Cancelled.");
+            return;
+        }
+        System.out.println(store.delete(phone) ? "Phone deleted." : "Phone not found.");
+    }
+
+    /**
+     * Показує нумерований список товарів і зчитує вибір.
+     *
+     * @return вибраний товар або null, якщо список порожній чи вибрано повернення
+     */
+    private static StoreItem chooseItem() {
+        List<StoreItem> items = store.getItems();
+        if (items.isEmpty()) {
+            System.out.println("No phones.");
+            return null;
+        }
+        for (int i = 0; i < items.size(); i++) {
+            Phone phone = items.get(i).getPhone();
+            System.out.println((i + 1) + ". " + phone.getClass().getSimpleName() + ": " + phone.getBrand() + " "
+                    + phone.getModel() + ", quantity=" + items.get(i).getQuantity());
+        }
+        while (true) {
+            int number = readInt("Number (0 - back): ");
+            if (number == 0) return null;
+            if (number >= 1 && number <= items.size()) return items.get(number - 1);
+            System.out.println("Choose a number from 0 to " + items.size() + ".");
+        }
+    }
+
+    /**
+     * Виводить атрибути, які можна змінити для цього типу телефону.
+     *
+     * @param phone телефон
+     */
+    private static void printAttributes(Phone phone) {
+        System.out.println("\n1. Brand\n2. Model\n3. Memory\n4. Price\n5. Color\n6. Year");
+        if (phone instanceof KeypadPhone) {
+            System.out.println("7. Buttons");
+        }
+        if (phone instanceof SmartPhone) {
+            System.out.println("7. OS\n8. PPI");
+        }
+        if (phone instanceof FoldablePhone) {
+            System.out.println("9. Folded");
+        }
+        if (phone instanceof GamingPhone) {
+            System.out.println("9. Refresh rate\n10. Game mode");
+        }
+        System.out.println("0. Back");
+    }
+
+    /**
+     * Зчитує нове значення вибраного атрибута і встановлює його.
+     *
+     * @param phone телефон, який змінюється
+     * @param choice номер атрибута
+     * @return true, якщо такий атрибут є у цього типу
+     * @throws IllegalArgumentException якщо значення некоректне
+     */
+    private static boolean setAttribute(Phone phone, String choice) {
+        switch (choice) {
+            case "1" -> phone.setBrand(readLine("Brand: "));
+            case "2" -> phone.setModel(readLine("Model: "));
+            case "3" -> phone.setMemory(readInt("Memory (GB): "));
+            case "4" -> phone.setPrice(readDouble("Price: "));
+            case "5" -> phone.setColor(readColor());
+            case "6" -> phone.setYear(readInt("Year: "));
+            default -> {
+                return setTypeAttribute(phone, choice);
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Встановлює атрибут, який є лише в окремих типів телефонів.
+     *
+     * @param phone телефон, який змінюється
+     * @param choice номер атрибута
+     * @return true, якщо такий атрибут є у цього типу
+     * @throws IllegalArgumentException якщо значення некоректне
+     */
+    private static boolean setTypeAttribute(Phone phone, String choice) {
+        if (phone instanceof KeypadPhone keypad && choice.equals("7")) {
+            keypad.setButtons(readInt("Buttons: "));
+            return true;
+        }
+        if (phone instanceof SmartPhone smart && choice.equals("7")) {
+            smart.setOs(readLine("OS: "));
+            return true;
+        }
+        if (phone instanceof SmartPhone smart && choice.equals("8")) {
+            smart.setPpi(readInt("PPI: "));
+            return true;
+        }
+        if (phone instanceof FoldablePhone foldable && choice.equals("9")) {
+            if (readBoolean("Folded")) {
+                foldable.fold();
+            } else {
+                foldable.unfold();
+            }
+            return true;
+        }
+        if (phone instanceof GamingPhone gaming && choice.equals("9")) {
+            gaming.setRefreshRate(readInt("Refresh rate (Hz): "));
+            return true;
+        }
+        if (phone instanceof GamingPhone gaming && choice.equals("10")) {
+            if (readBoolean("Game mode") != gaming.isGameMode()) {
+                gaming.toggleGameMode();
+            }
+            return true;
+        }
+        return false;
     }
 
     /** Виконує пошук за вибраним критерієм або повертає до головного меню. */
