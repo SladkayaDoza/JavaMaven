@@ -13,29 +13,29 @@ class PhoneTest {
     /** Перевіряє винятки в сетерах текстових полів. */
     @Test
     void shouldThrowWhenSetterTextIsInvalid() {
-        assertThrows(IllegalArgumentException.class, () -> phone.setBrand(""));
-        assertThrows(IllegalArgumentException.class, () -> phone.setModel("   "));
-        assertThrows(IllegalArgumentException.class, () -> phone.setColor(null));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setBrand(""));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setModel("   "));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setColor(null));
     }
 
     /** Перевіряє винятки в сетерах числових полів. */
     @Test
     void shouldThrowWhenSetterNumberIsInvalid() {
-        assertThrows(IllegalArgumentException.class, () -> phone.setMemory(0));
-        assertThrows(IllegalArgumentException.class, () -> phone.setPrice(-1));
-        assertThrows(IllegalArgumentException.class, () -> phone.setPrice(Double.NaN));
-        assertThrows(IllegalArgumentException.class, () -> phone.setYear(1972));
-        assertThrows(IllegalArgumentException.class, () -> phone.setYear(Year.now().getValue() + 1));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setMemory(0));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setPrice(-1));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setPrice(Double.NaN));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setYear(1972));
+        assertThrows(InvalidFieldValueException.class, () -> phone.setYear(Year.now().getValue() + 1));
     }
 
     /** Перевіряє винятки в конструкторі. */
     @Test
     void shouldThrowWhenConstructorDataIsInvalid() {
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(InvalidFieldValueException.class,
                 () -> new KeypadPhone("", "iPhone 15", 128, 39999, Color.BLACK, 2023, 12));
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(InvalidFieldValueException.class,
                 () -> new KeypadPhone("Apple", "iPhone 15", -5, 39999, Color.BLACK, 2023, 12));
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(InvalidFieldValueException.class,
                 () -> new KeypadPhone("Apple", "iPhone 15", 128, 0, Color.BLACK, 2023, 12));
     }
 }
