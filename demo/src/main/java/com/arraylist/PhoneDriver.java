@@ -2,6 +2,7 @@ package com.arraylist;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
 
@@ -10,6 +11,30 @@ public class PhoneDriver {
     private static final Scanner in = new Scanner(System.in);
     private static final Store store = new Store("Phone Store");
     private static final PhoneFile file = new PhoneFile("input.txt");
+
+    /** Порівнює товари за ціною телефону. */
+    private static final Comparator<StoreItem> BY_PRICE = new Comparator<StoreItem>() {
+        @Override
+        public int compare(StoreItem o1, StoreItem o2) {
+            return o1.getPhone().compareTo(o2.getPhone());
+        }
+    };
+
+    /** Порівнює товари за брендом без урахування регістру. */
+    private static final Comparator<StoreItem> BY_BRAND = new Comparator<StoreItem>() {
+        @Override
+        public int compare(StoreItem o1, StoreItem o2) {
+            return o1.getPhone().getBrand().compareToIgnoreCase(o2.getPhone().getBrand());
+        }
+    };
+
+    /** Порівнює товари за роком випуску. */
+    private static final Comparator<StoreItem> BY_YEAR = new Comparator<StoreItem>() {
+        @Override
+        public int compare(StoreItem o1, StoreItem o2) {
+            return Integer.compare(o1.getPhone().getYear(), o2.getPhone().getYear());
+        }
+    };
 
     /**
      * Запускає меню.
@@ -100,7 +125,7 @@ public class PhoneDriver {
     /** Виводить товари, відсортовані за ціною телефону. */
     private static void showSorted() {
         List<StoreItem> items = store.getItems();
-        items.sort((a, b) -> a.getPhone().compareTo(b.getPhone()));
+        items.sort(BY_PRICE);
         showItems(items, "No phones.");
     }
 
