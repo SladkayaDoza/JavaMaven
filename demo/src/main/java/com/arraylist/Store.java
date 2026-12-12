@@ -1,6 +1,7 @@
 package com.arraylist;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
@@ -66,6 +67,57 @@ public class Store {
             }
         }
         items.add(newItem);
+    }
+
+    /**
+     * Замінює дані телефону в магазині. Кількість і UUID товару зберігаються.
+     *
+     * @param existingObject телефон, який потрібно змінити
+     * @param newObject телефон з новими даними
+     * @return true, якщо телефон знайдено й оновлено, false, якщо його немає
+     * @throws IllegalArgumentException якщо телефон дорівнює null або такий самий телефон уже є в магазині
+     */
+    public boolean update(Phone existingObject, Phone newObject) {
+        if (existingObject == null || newObject == null) {
+            throw new IllegalArgumentException("Phone cannot be null");
+        }
+        StoreItem target = null;
+        for (StoreItem item : items) {
+            if (item.getPhone().equals(existingObject)) {
+                target = item;
+                break;
+            }
+        }
+        if (target == null) return false;
+        for (StoreItem item : items) {
+            if (item != target && item.getPhone().equals(newObject)) {
+                throw new IllegalArgumentException("Such phone already exists");
+            }
+        }
+        newObject.setUuid(target.getPhone().getUuid());
+        target.setPhone(newObject);
+        return true;
+    }
+
+    /**
+     * Видаляє телефон з магазину разом з його кількістю.
+     *
+     * @param existingObject телефон, який потрібно видалити
+     * @return true, якщо телефон знайдено й видалено, false, якщо його немає
+     * @throws IllegalArgumentException якщо телефон дорівнює null
+     */
+    public boolean delete(Phone existingObject) {
+        if (existingObject == null) {
+            throw new IllegalArgumentException("Phone cannot be null");
+        }
+        Iterator<StoreItem> iterator = items.iterator();
+        while (iterator.hasNext()) {
+            if (iterator.next().getPhone().equals(existingObject)) {
+                iterator.remove();
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
