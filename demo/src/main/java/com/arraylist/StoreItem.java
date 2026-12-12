@@ -64,10 +64,10 @@ public class StoreItem {
     /**
      * Повертає рядок для запису у файл.
      *
-     * @return кількість і дані телефону через роздільник
+     * @return кількість, дані телефону та UUID через роздільник
      */
     public String toFileString() {
-        return quantity + Phone.SEPARATOR + phone.toFileString();
+        return quantity + Phone.SEPARATOR + phone.toFileString() + Phone.SEPARATOR + phone.getUuid();
     }
 
     /**

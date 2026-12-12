@@ -4,6 +4,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.UUID;
 
 /** Зберігання товарів магазину у файлі. */
 public class PhoneFile {
@@ -70,7 +71,7 @@ public class PhoneFile {
     }
 
     /**
-     * Створює телефон із рядка файлу без кількості.
+     * Створює телефон із рядка файлу без кількості. UUID в кінці рядка необов'язковий.
      *
      * @param line дані телефону
      * @return телефон відповідного типу
@@ -85,8 +86,8 @@ public class PhoneFile {
             case "GamingPhone" -> 11;
             default -> throw new IllegalArgumentException("Unknown type " + p[0]);
         };
-        if (p.length != size) {
-            throw new IllegalArgumentException("Expected " + size + " fields, found " + p.length);
+        if (p.length != size && p.length != size + 1) {
+            throw new IllegalArgumentException("Expected " + size + " fields and UUID, found " + p.length);
         }
         String brand = p[1];
         String model = p[2];
@@ -94,7 +95,7 @@ public class PhoneFile {
         double price = Double.parseDouble(p[4]);
         Color color = Color.valueOf(p[5]);
         int year = Integer.parseInt(p[6]);
-        return switch (p[0]) {
+        Phone phone = switch (p[0]) {
             case "KeypadPhone" -> new KeypadPhone(brand, model, memory, price, color, year, Integer.parseInt(p[7]));
             case "SmartPhone" -> new SmartPhone(brand, model, memory, price, color, year, p[7], Integer.parseInt(p[8]));
             case "FoldablePhone" -> new FoldablePhone(brand, model, memory, price, color, year, p[7],
@@ -102,6 +103,10 @@ public class PhoneFile {
             default -> new GamingPhone(brand, model, memory, price, color, year, p[7],
                     Integer.parseInt(p[8]), Integer.parseInt(p[9]), parseBoolean(p[10]));
         };
+        if (p.length == size + 1) {
+            phone.setUuid(UUID.fromString(p[size]));
+        }
+        return phone;
     }
 
     /**

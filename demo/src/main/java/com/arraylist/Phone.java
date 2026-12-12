@@ -2,13 +2,15 @@ package com.arraylist;
 
 import java.time.Year;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Базовий клас телефону з перевіркою коректності даних. */
-public abstract class Phone implements Comparable<Phone> {
+public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Роздільник полів у файлі. */
     public static final String SEPARATOR = ";";
     private static final int MIN_YEAR = 1973;
 
+    private UUID uuid = UUID.randomUUID();
     private String brand;
     private String model;
     private int memory;
@@ -52,6 +54,29 @@ public abstract class Phone implements Comparable<Phone> {
         setPrice(other.price);
         setColor(other.color);
         setYear(other.year);
+    }
+
+    /**
+     * Повертає унікальний ідентифікатор.
+     *
+     * @return UUID телефону
+     */
+    @Override
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Встановлює ідентифікатор, прочитаний з файлу.
+     *
+     * @param uuid UUID телефону
+     * @throws IllegalArgumentException якщо UUID дорівнює null
+     */
+    void setUuid(UUID uuid) {
+        if (uuid == null) {
+            throw new IllegalArgumentException("UUID cannot be null");
+        }
+        this.uuid = uuid;
     }
 
     /**
@@ -232,7 +257,7 @@ public abstract class Phone implements Comparable<Phone> {
     public String toString() {
         return "Phone{brand='" + brand + "', model='" + model
                 + "', memory=" + memory + "GB, price=" + price
-                + ", color=" + color + ", year=" + year + "}";
+                + ", color=" + color + ", year=" + year + ", uuid=" + uuid + "}";
     }
 
     /**

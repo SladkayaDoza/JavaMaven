@@ -1,5 +1,5 @@
-2;KeypadPhone;Motorola;DynaTAC;1;3995.0;GRAY;1983;12
-10;KeypadPhone;Nokia;3310;1;1500.0;BLUE;2000;12
-5;SmartPhone;Apple;iPhone 15;128;39999.0;BLACK;2023;iOS;460
-3;FoldablePhone;Samsung;Galaxy Z Fold5;256;64999.0;GRAY;2023;Android;374;false
-4;GamingPhone;Asus;ROG Phone 8;512;49999.0;BLACK;2024;Android;388;165;true
+2;KeypadPhone;Motorola;DynaTAC;1;3995.0;GRAY;1983;12;87327423-2dab-4729-bb5d-9a721874d3b9
+10;KeypadPhone;Nokia;3310;1;1500.0;BLUE;2000;12;3b6a55ce-b047-4522-b4fe-41d8b84f9e0e
+5;SmartPhone;Apple;iPhone 15;128;39999.0;BLACK;2023;iOS;460;90535521-9fa9-41f7-a437-318eb86b437c
+3;FoldablePhone;Samsung;Galaxy Z Fold5;256;64999.0;GRAY;2023;Android;374;false;dce4f757-fd50-40f2-91b6-f2220a658b0d
+4;GamingPhone;Asus;ROG Phone 8;512;49999.0;BLACK;2024;Android;388;165;true;f1129904-0c80-458a-92e7-85e364e7af36
